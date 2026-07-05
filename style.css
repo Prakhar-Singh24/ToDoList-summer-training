@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   Input Section
+========================= */
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+#taskInput {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #dcdcdc;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#taskInput:focus {
+    border-color: #4a90e2;
+}
+
+#priority {
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #dcdcdc;
+    font-size: 15px;
+    cursor: pointer;
+    outline: none;
+}
+
+#addBtn {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+#addBtn:hover {
+    background: #357abd;
+}
+
+/* =========================
+   Task List
+========================= */
+
+#taskList {
+    list-style: none;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 6px solid #4a90e2;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Task Name */
+
+.task-text {
+    flex: 1;
+    font-size: 17px;
+    font-weight: 600;
+    color: #333;
+    word-break: break-word;
+}
+
+.task-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.priority-text {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+
+
+/* Delete Button */
+
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-btn:active {
+    transform: scale(0.95);
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+    transform: scale(1.08);
+}
+
+/* Completed Button */
+.complete-btn {
+    width: 100px;
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.complete-btn:hover {
+    background-color: #27ae60;
+}
+
+.complete-btn:active {
+    transform: scale(0.95);
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 600px) {
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    #taskInput,
+    #priority,
+    #addBtn {
+        width: 100%;
+    }
+
+    .task {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .priority {
+        margin: 0;
+    }
+
+    .delete-btn {
+        align-self: flex-end;
+    }
+
+}
+
+.completed .task-text {
+    text-decoration: line-through;
+    color: gray;
+    opacity: 0.7;
+}
